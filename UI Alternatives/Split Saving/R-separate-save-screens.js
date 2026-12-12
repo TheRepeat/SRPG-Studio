@@ -1,6 +1,6 @@
 /**
  * By Repeat.
- * Split Saving v2.1
+ * Split Saving v2.2
  * Changes saves so saving during battle prep/base/EOC ("Chapter Saves") is a separate list of saves from mid-map saves ("Battle Saves").
  * LoadSaveScreen (no minimap) is repurposed for Chapter Saves exclusively.
  * LoadSaveScreenEx (w/ minimap) is repurposed for Battle Saves exclusively.
@@ -265,7 +265,7 @@ LoadSaveScreen._executeSave = function () {
 
 // onsave - battle
 LoadSaveScreenEx._executeSave = function () {
-    var index = DefineControl.getMaxSaveFileCount() - BATTLE_SAVE_COUNT + this._scrollbar.getIndex();
+    var index = getChapterSaveCount() + this._scrollbar.getIndex();
 
     root.getLoadSaveManager().saveFile(index, this._screenParam.scene, this._screenParam.mapId, this._getCustomObject());
 
@@ -330,7 +330,7 @@ LoadSaveScreen.isLargeScreen = function () {
 
 // used for Chapter Saves only - Battle Saves looks at the full list since it has to start partway through and read til the end
 LoadSaveScreen.getSaveFileCount = function () {
-    return DefineControl.getMaxSaveFileCount() - BATTLE_SAVE_COUNT;
+    return getChapterSaveCount();
 }
 
 LoadSaveScreenEx._completeScreenMemberData = function (screenParam) {

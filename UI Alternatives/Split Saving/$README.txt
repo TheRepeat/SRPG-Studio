@@ -1,5 +1,5 @@
 Split Saving
-v2.1
+v2.2
 
 This plugin separates saving and loading across 3 screens:
  * Chapter Saves
@@ -27,3 +27,4 @@ Update history:
  * Support for all screen sizes
  * Bugfix for battle saves saving in the wrong slot
 4/2/26: v2.1: crash fix for users that do not have a Top Frame image set for the save or load screens, and added config options to change the Top Frame's behavior
+12/11/26: v2.2: bugfix for battle saves LOADING from the wrong slot if battle_save_count isn't exactly half of maxSaveFileCount (how did I miss this 9 months ago)

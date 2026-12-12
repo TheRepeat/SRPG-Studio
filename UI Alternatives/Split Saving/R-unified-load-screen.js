@@ -1,6 +1,6 @@
 /**
  * By Repeat.
- * Split Saving v2.1
+ * Split Saving v2.2
  * Non-optional extension to Split Saves plugin.
  * Unlike saving, loading uses both scrollbars at the same time. The minimap is in the middle on the largest res, or pops out on smaller resolutions.
  * You can switch between them by pressing left/right or the OPTION key.
@@ -23,6 +23,10 @@ LoadSaveControl.getLoadScreenObject = function () {
     var screenWidth = root.getGameAreaWidth();
 
     return screenWidth > SaveLoadScreenBreakpoints.LARGE ? UnifiedLoadScreen : SmallLoadScreen;
+}
+
+function getChapterSaveCount() {
+    return DefineControl.getMaxSaveFileCount() - BATTLE_SAVE_COUNT;
 }
 
 var LoadMode = {
@@ -209,7 +213,7 @@ var UnifiedLoadScreen = defineObject(LoadSaveScreenEx, {
             SceneManager.setEffectAllRange(true);
 
             // root.changeScene is called inside and changed to the scene which is recorded at the save file.
-            root.getLoadSaveManager().loadFile(this._battleSaveScrollbar.getIndex() + BATTLE_SAVE_COUNT);
+            root.getLoadSaveManager().loadFile(this._battleSaveScrollbar.getIndex() + getChapterSaveCount());
         }
     },
 
